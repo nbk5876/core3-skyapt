@@ -139,7 +139,7 @@
   </div>
   <script>
     (function () {
-      var PIN = '1478';
+      var PINS = ['1478', '1118'];  // owner, guest
       var input = document.getElementById('pin-input');
       function unlock() {
         document.getElementById('pin-screen').style.display = 'none';
@@ -149,7 +149,7 @@
       try { if (sessionStorage.getItem('wincontacts') === '1') unlock(); } catch (e) {}
       input.addEventListener('input', function () {
         if (input.value.length === 4) {
-          if (input.value === PIN) { unlock(); }
+          if (PINS.indexOf(input.value) !== -1) { unlock(); }
           else { document.getElementById('pin-error').textContent = 'Incorrect PIN - try again'; input.value = ''; }
         } else { document.getElementById('pin-error').textContent = ''; }
       });
